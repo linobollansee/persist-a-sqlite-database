@@ -1,5 +1,10 @@
 #!/bin/bash
 
+# Stop and remove existing container if it exists
+echo "Cleaning up existing container..."
+docker stop nestjs-sqlite-app 2>/dev/null
+docker rm nestjs-sqlite-app 2>/dev/null
+
 # Create volume if it doesn't exist
 echo "Creating volume sqlite-data..."
 docker volume create sqlite-data
